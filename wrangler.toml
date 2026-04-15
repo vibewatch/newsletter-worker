@@ -1,0 +1,23 @@
+name = "newsletter-worker"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "newsletter-db"
+database_id = "592754ef-06e0-4512-979f-c0ed160a963e"  # Run: wrangler d1 create newsletter-db
+
+[vars]
+SITE_URL = "https://genisisiq.com"
+WORKER_URL = "https://newsletter-worker.wlfjck.workers.dev"
+FROM_EMAIL = "newsletter@genisisiq.com"
+FROM_NAME = "AI Pulse Daily"
+
+[observability]
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+# Secrets (set via `wrangler secret put`):
+# BREVO_API_KEY  — Brevo transactional email API key
+# SEND_API_KEY   — Protects POST /api/send endpoint

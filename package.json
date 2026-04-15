@@ -1,0 +1,14 @@
+{
+  "name": "newsletter-worker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute newsletter-db --file=schema.sql",
+    "db:init:local": "wrangler d1 execute newsletter-db --file=schema.sql --local"
+  },
+  "devDependencies": {
+    "wrangler": "^4.82.2"
+  }
+}
