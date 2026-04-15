@@ -18,6 +18,9 @@ FROM_NAME = "AI Pulse Daily"
 enabled = true
 invocation_logs = true
 
+[observability.traces]
+enabled = true
+
 # Secrets (set via `wrangler secret put`):
 # BREVO_API_KEY  — Brevo transactional email API key
 # SEND_API_KEY   — Protects POST /api/send endpoint

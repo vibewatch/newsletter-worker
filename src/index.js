@@ -144,7 +144,7 @@ async function handleUnsubscribe(url, env) {
   }
 
   if (sub.status === "unsubscribed") {
-    return htmlResponse(unsubscribePage("You are already unsubscribed."));
+    return redirectToSite(env, "?unsubscribed=already");
   }
 
   await env.DB.prepare(
@@ -153,7 +153,7 @@ async function handleUnsubscribe(url, env) {
     .bind(sub.id)
     .run();
 
-  return htmlResponse(unsubscribePage("You have been unsubscribed successfully."));
+  return redirectToSite(env, "?unsubscribed=confirmed");
 }
 
 // ── Send Newsletter ──────────────────────────────────────────
